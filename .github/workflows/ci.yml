@@ -59,3 +59,20 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+    
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Server Docker Image
+        run: docker build -t stripe-server ./server
+
+      - name: Build Client Docker Image
+        run: docker build --build-arg VITE_API_URL=http://localhost:5000 -t stripe-client ./client
+
+      - name: Validate Docker Compose
+        run: docker compose config
