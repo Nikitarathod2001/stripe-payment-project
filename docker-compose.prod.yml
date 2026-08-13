@@ -1,0 +1,30 @@
+services:
+
+  mongodb:
+    image: mongo:8
+    container_name: stripe-mongodb
+    volumes:
+      - mongodb_data:/data/db
+
+  server:
+    image: ghcr.io/nikitarathod2001/stripe-payment-server:latest
+    container_name: stripe-server
+    ports:
+      - "5000:5000"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/stripe-payment
+      CLIENT_URL: http://localhost:3000
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+    depends_on:
+      - mongodb
+
+  client:
+    image: ghcr.io/nikitarathod2001/stripe-payment-client:latest
+    container_name: stripe-client
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+
+volumes:
+  mongodb_data:
