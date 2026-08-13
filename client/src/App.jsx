@@ -10,7 +10,7 @@ const App = () => {
   const handleCheckout = async () => {
     try {
 
-      const res = await axios.post("http://localhost:5000/create-checkout-session", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/create-checkout-session`, {
         id: product.id,
         name: product.name,
         price: product.price
@@ -27,7 +27,7 @@ const App = () => {
     const fetchProduct = async () => {
       try {
 
-        const res = await axios.get("http://localhost:5000/api/product");
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/product`);
 
         setProduct(res.data);
         

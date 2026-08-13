@@ -107,9 +107,9 @@ app.post("/create-checkout-session", async (req, res) => {
 
       mode: "payment",
 
-      success_url: "http://localhost:5173/success",
+      success_url: `${process.env.CLIENT_URL}/success`,
 
-      cancel_url: "http://localhost:5173",
+      cancel_url: `${process.env.CLIENT_URL}/cancel`,
     });
 
     res.json({
